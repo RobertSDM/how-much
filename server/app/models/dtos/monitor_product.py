@@ -8,4 +8,5 @@ class MonitorProduct(BaseModel):
     product: str
     target: float = Field(..., gt=0)
     threshold: float = Field(..., gt=0)
+    currency: str = Field(..., min_length=1, max_length=3)
 

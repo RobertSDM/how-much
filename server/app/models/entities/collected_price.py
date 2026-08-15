@@ -14,6 +14,11 @@ class CollectedPrice(Base):
     __table_args__ = (CheckConstraint("price > 0", name="ck_price_positive"),)
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
+    tracker_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("trackers.id"),
+        nullable=False,
+    )
     product_id: Mapped[UUID] = mapped_column(
         Uuid(as_uuid=True),
         ForeignKey("products.id"),
