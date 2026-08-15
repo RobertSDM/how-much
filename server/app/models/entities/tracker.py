@@ -1,7 +1,7 @@
 from decimal import Decimal
 from uuid import UUID
 
-from sqlalchemy import DECIMAL, Uuid
+from sqlalchemy import DECIMAL, ForeignKey, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.engine import Base

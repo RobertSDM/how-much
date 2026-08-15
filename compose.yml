@@ -17,6 +17,25 @@ services:
     ports:
       - 5432:5432
 
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "howmuch"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  gen-migrations:
+    build:
+      context: ./server
+      dockerfile: Dockerfile.migration
+
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/howmuch
+
+    depends_on:
+      postgres: 
+        condition: service_healthy
+
   rabbitmq:
     image: rabbitmq:3.11-alpine
     ports:
@@ -28,10 +47,18 @@ services:
       context: ./server
       dockerfile: Dockerfile
 
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/howmuch
+
     ports:
       - 8080:8080
 
     depends_on:
-      - rabbitmq
-      - redis
-      - postgres
+      rabbitmq:
+        condition: service_started
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+      gen-migrations:
+        condition: service_completed_successfully
