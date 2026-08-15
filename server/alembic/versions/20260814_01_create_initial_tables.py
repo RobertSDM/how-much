@@ -18,7 +18,7 @@ branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
 marketplace = postgresql.ENUM(
-    "mercado_libre", "amazon", name="marketplace", create_type=False,
+    "MERCADO_LIBRE", "AMAZON", name="marketplace", create_type=False,
 )
 
 
