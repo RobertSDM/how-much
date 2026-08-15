@@ -1,4 +1,4 @@
-from uuid import uuid4
+from decimal import Decimal
 
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.database.engine import get_session
 from app.models.dtos.monitor_product import MonitorProduct
 from app.models.dtos.tracker_response import TrackerResponse
-from app.models.entities.tracker import Tracker
+from app.service.price_monitoring import PriceMonitoring
 
 track_route = APIRouter(prefix="/track", tags=["tracking"])
 
@@ -17,18 +17,15 @@ async def create_tracker(
     session: Session = Depends(get_session),
 ) -> TrackerResponse:
     """Create a new product tracker for price monitoring."""
-    tracker = Tracker(
-        id=uuid4(),
-        query=monitor_request.product,
+    price_monitoring = PriceMonitoring(session)
+    
+    tracker = price_monitoring.monitor(
+        product=monitor_request.product,
+        target=Decimal(str(monitor_request.target)),
+        threshold=Decimal(str(monitor_request.threshold)),
         currency=monitor_request.currency,
-        target=monitor_request.target,
-        threshold=monitor_request.threshold,
         marketplace=monitor_request.marketplace,
     )
-    
-    session.add(tracker)
-    session.commit()
-    session.refresh(tracker)
     
     return TrackerResponse(
         message="Product monitoring started",
