@@ -1,5 +1,4 @@
 from decimal import Decimal
-from typing import Optional
 from uuid import UUID
 
 from sqlalchemy import DECIMAL, Uuid
@@ -17,4 +16,4 @@ class Tracker(Base):
     currency: Mapped[str]
     target: Mapped[Decimal] = mapped_column(DECIMAL, nullable=False)
     threshold: Mapped[Decimal] = mapped_column(DECIMAL, nullable=False)
-    marketplace: Mapped[Optional[Marketplace]]
+    marketplace: Mapped[Marketplace]

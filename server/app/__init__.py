@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.routes.health import health_route
+from app.routes.track import track_route
 
 
 def create_app() -> FastAPI:
@@ -11,5 +12,6 @@ def create_app() -> FastAPI:
     )
 
     app.include_router(health_route, tags=["health"])
+    app.include_router(track_route, tags=["tracking"])
 
     return app
