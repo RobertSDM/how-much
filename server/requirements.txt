@@ -33,6 +33,9 @@ mdurl==0.1.2
 packaging==26.3
 pika==1.4.4
 prompt-toolkit==3.0.53
+psycopg==3.3.4
+psycopg-binary==3.3.4
+psycopg2==2.9.12
 pydantic==2.13.4
 pydantic-core==2.46.4
 pydantic-extra-types==2.11.1

@@ -11,6 +11,7 @@ services:
 
     environment:
       POSTGRES_USER: postgres
+      POSTGRES_DB: howmuch
       POSTGRES_PASSWORD: postgres
 
     ports:
