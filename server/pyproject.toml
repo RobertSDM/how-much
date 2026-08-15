@@ -9,8 +9,7 @@ dependencies = [
     "celery[librabbitmq]>=5.5.3",
     "fastapi[standard]>=0.141.1",
     "pika>=1.4.4",
-    "psycopg2>=2.9.12",
-    "psycopg[binary]>=3.2.0",
+    "psycopg2-binary>=2.9.12",
     "pydantic>=2.13.4",
     "sqlalchemy>=2.0.52",
 ]
